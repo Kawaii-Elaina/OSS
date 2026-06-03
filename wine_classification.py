@@ -10,12 +10,13 @@ Original file is located at
 """
 
 from sklearn import datasets
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn import metrics
+
 wine = datasets.load_wine()
-print(wine)
 
 """# **학습/테스트 데이터 분할**"""
-
-from sklearn.model_selection import train_test_split
 
 X = wine.data
 y = wine.target
@@ -23,12 +24,7 @@ y = wine.target
 # 8:2
 X_train,X_test,y_train,y_test = train_test_split(X,y,test_size=0.2,random_state=4)
 
-print(X_train.shape)
-print(X_test.shape)
-
 """# **분류 알고리즘(KNN Classifier)**"""
-
-from sklearn.neighbors import KNeighborsClassifier
 
 knn = KNeighborsClassifier(n_neighbors=6)
 knn.fit(X_train,y_train)
@@ -36,7 +32,6 @@ knn.fit(X_train,y_train)
 """# **평가**"""
 
 y_pred = knn.predict(X_test)
-from sklearn import metrics
 
 scores = metrics.accuracy_score(y_test,y_pred)
 print(scores)
@@ -49,7 +44,8 @@ x_new = [
     [14.23, 1.71, 2.43, 15.6, 127, 2.80, 3.06, 0.28, 2.29, 5.64, 1.04, 3.92, 1065],
     [13.20, 1.78, 2.14, 11.2, 100, 2.65, 2.76, 0.26, 1.28, 4.38, 1.05, 3.40, 1050]
     ]
+
 y_predict = knn.predict(x_new)
 
-print(classes[y_predict[0]])
-print(classes[y_predict[1]])
+for pred in y_predict:
+    print(classes[pred])
